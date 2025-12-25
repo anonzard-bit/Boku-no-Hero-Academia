@@ -1,3 +1,10 @@
+/* =================================================
+   GLOBAL
+================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,18 +15,93 @@
 body {
   background: #0b1020;
   color: white;
+  padding-top: 80px; /* offset navbar fixed */
 }
 
+/* =================================================
+   NAVBAR
+================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  color: #facc15;
+  font-size: 1.2rem;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #facc15;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 5px 0;
+}
+
+/* =================================================
+   HERO
+================================================= */
 .hero {
-  height: 100vh;
-  background: url('../assets/img/hero.jpg') center/cover no-repeat;
   position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: url('../assets/img/hero.jpg') center/cover no-repeat;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.55);
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
 }
 
 .hero-content {
@@ -64,4 +146,185 @@ body {
 
 .btn:hover {
   transform: translateY(-5px);
+}
+
+/* =================================================
+   STORY
+================================================= */
+.story {
+  padding: 120px 20%;
+  text-align: center;
+}
+
+.story h2 {
+  color: #facc15;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.story-en {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.story-id {
+  opacity: 0.8;
+}
+
+/* =================================================
+   CHARACTERS
+================================================= */
+.characters {
+  padding: 120px 10%;
+  background: #020617;
+  text-align: center;
+}
+
+.characters h2 {
+  color: #facc15;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.character-card {
+  background: #0b1020;
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 30px;
+  transition: 0.4s;
+}
+
+.character-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.character-card h3 {
+  margin-top: 20px;
+  font-size: 1.4rem;
+}
+
+.quirk {
+  color: #facc15;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.desc {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  padding: 0 20px;
+}
+
+.character-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 40px rgba(250,204,21,0.4);
+}
+
+/* =================================================
+   MODAL
+================================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #020617;
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.modal-quirk {
+  color: #facc15;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+/* =================================================
+   WORLD
+================================================= */
+.world {
+  padding: 140px 10%;
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url('../assets/img/ua.jpg') center/cover no-repeat;
+}
+
+.world-content {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.world h2 {
+  font-size: 3rem;
+  color: #facc15;
+  margin-bottom: 40px;
+}
+
+.world-id {
+  opacity: 0.85;
+  margin-bottom: 60px;
+}
+
+/* =================================================
+   MOBILE
+================================================= */
+@media (max-width: 768px) {
+
+  .hero-video {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background: #020617;
+    flex-direction: column;
+    width: 200px;
+    padding: 20px;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
 }

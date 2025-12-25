@@ -1,0 +1,157 @@
+/* ================================
+   CHARACTER HERO
+================================ */
+.character-hero {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 120px 10% 80px;
+  text-align: center;
+}
+
+.character-hero img {
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(250,204,21,0.4);
+}
+
+.character-hero-text h1 {
+  font-size: 3.5rem;
+  color: #facc15;
+}
+
+.character-hero-text .alias {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+.character-hero-text .quirk {
+  font-weight: bold;
+  color: #facc15;
+}
+
+.character-hero-text .desc {
+  margin: 10px 0;
+}
+
+/* ================================
+   SLIDESHOW
+================================ */
+.slideshow-container {
+  position: relative;
+  max-width: 500px;
+  margin: 40px auto;
+}
+
+.slide {
+  display: none;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(250,204,21,0.4);
+}
+
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  user-select: none;
+  transform: translateY(-50%);
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+.fade {
+  animation-name: fade;
+  animation-duration: 0.8s;
+}
+
+@keyframes fade {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* ================================
+   ABOUT
+================================ */
+.character-about {
+  padding: 80px 20%;
+}
+
+.character-about h2 {
+  font-size: 2.3rem;
+  color: #facc15;
+  margin-bottom: 30px;
+}
+
+.character-about .id {
+  margin-top: 15px;
+  opacity: 0.85;
+}
+
+/* ================================
+   STATS
+================================ */
+.character-stats {
+  padding: 80px 10% 120px;
+  text-align: center;
+}
+
+.character-stats h2 {
+  font-size: 2.5rem;
+  color: #facc15;
+  margin-bottom: 40px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.stat-card {
+  background: #0b1020;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(250,204,21,0.3);
+}
+
+.stat-card h3 {
+  margin-bottom: 10px;
+  color: #facc15;
+}
+
+.stat-card p {
+  font-size: 1.2rem;
+}
+
+/* ================================
+   MOBILE
+================================ */
+@media (max-width: 768px) {
+  .character-hero {
+    flex-direction: column;
+  }
+
+  .character-hero img {
+    width: 240px;
+  }
+
+  .character-about {
+    padding: 60px 10%;
+  }
+
+  .character-hero-text h1 {
+    font-size: 2.5rem;
+  }
+}

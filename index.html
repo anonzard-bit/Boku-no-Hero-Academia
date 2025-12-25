@@ -3,27 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <title>Boku no Hero Academia | Fan Project</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<section class="hero">
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="assets/img/logo.png" alt="BNHA Logo">
+    <span>BNHA</span>
+  </div>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#world">World</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+
+  <!-- Background Video -->
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="assets/video/hero.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay -->
   <div class="overlay"></div>
 
   <div class="hero-content">
     <h1 id="hero-title">PLUS ULTRA</h1>
+
     <p>
       Become a Hero.<br>
       Jadilah pahlawan dan lampaui batasmu.
     </p>
 
     <div class="hero-buttons">
-      <a href="#" class="btn primary">Explore Heroes</a>
-      <a href="#" class="btn secondary">Discover the World</a>
+      <a href="#characters" class="btn primary">Explore Heroes</a>
+      <a href="#world" class="btn secondary">Discover the World</a>
     </div>
   </div>
 </section>
 
+<!-- ================= STORY ================= -->
+<section class="story" id="story">
+  <h2>The World of Heroes</h2>
+
+  <p class="story-en">
+    In a world where most people possess superpowers known as Quirks,
+    becoming a hero is no longer a dream, but a responsibility.
+  </p>
+
+  <p class="story-id">
+    Di dunia di mana hampir semua orang memiliki kekuatan super bernama Quirk,
+    menjadi pahlawan bukan lagi sekadar mimpi, melainkan sebuah tanggung jawab.
+  </p>
+</section>
+
+<!-- ================= CHARACTERS ================= -->
+<section class="characters" id="characters">
+  <h2>Featured Heroes</h2>
+
+  <div class="character-grid">
+
+    <!-- DEKU -->
+    <a href="character/deku/deku.html" class="character-card">
+      <img src="assets/img/deku.jpg" alt="Izuku Midoriya">
+      <h3>Izuku Midoriya</h3>
+      <p class="quirk">Quirk: One For All</p>
+      <p class="desc">
+        Seorang siswa UA High School yang bercita-cita menjadi hero terhebat.
+      </p>
+    </a>
+
+    <!-- BAKUGO -->
+    <a href="character/bakugo.html" class="character-card">
+      <img src="assets/img/bakugo.jpg" alt="Katsuki Bakugo">
+      <h3>Katsuki Bakugo</h3>
+      <p class="quirk">Quirk: Explosion</p>
+      <p class="desc">
+        Hero dengan kepribadian eksplosif dan ambisi tinggi.
+      </p>
+    </a>
+
+    <!-- TODOROKI -->
+    <a href="character/todoroki.html" class="character-card">
+      <img src="assets/img/todoroki.jpg" alt="Shoto Todoroki">
+      <h3>Shoto Todoroki</h3>
+      <p class="quirk">Quirk: Half-Cold Half-Hot</p>
+      <p class="desc">
+        Menguasai es dan api dari dua sisi kekuatan.
+      </p>
+    </a>
+
+  </div>
+</section>
+
+<!-- ================= WORLD ================= -->
+<section class="world" id="world">
+  <div class="world-content">
+    <h2>UA High School</h2>
+
+    <p class="world-en">
+      U.A. High School is the most prestigious hero academy,
+      training the next generation of professional heroes.
+    </p>
+
+    <p class="world-id">
+      UA High School adalah akademi pahlawan paling bergengsi
+      yang melatih generasi pahlawan profesional masa depan.
+    </p>
+
+    <div class="world-stats">
+      <div class="stat">
+        <h3>Class 1-A</h3>
+        <p>Future Heroes</p>
+      </div>
+      <div class="stat">
+        <h3>Pro Heroes</h3>
+        <p>Top Instructors</p>
+      </div>
+      <div class="stat">
+        <h3>Villains</h3>
+        <p>Constant Threat</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JS -->
 <script src="js/hero.js"></script>
 </body>
 </html>
